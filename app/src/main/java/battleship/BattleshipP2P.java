@@ -24,7 +24,6 @@ public class BattleshipP2P {
         System.out.println("=== BATTLESHIP P2P ===");
         System.out.print("Ingresa tu nombre: ");
         this.nombreJugador = scanner.nextLine();
-
         elegirModo();
     }
 
@@ -178,7 +177,7 @@ public class BattleshipP2P {
 
         String respuesta = entrada.readLine();
 
-        // VERIFICACIÓN DE NULL AÑADIDA
+        // verificacion null añadida
         if (respuesta == null) {
             System.out.println("El oponente se desconectó o hubo un error en la comunicación.");
             return false;
@@ -238,9 +237,9 @@ public class BattleshipP2P {
             if (impacto) {
                 String tipoBarco = juego.obtenerTipoBarcoEn(mensaje.x, mensaje.y);
                 
-                // VERIFICACIÓN MEJORADA
+                // Verificcacion mejroada
                 if (tipoBarco.equals("DESCONOCIDO")) {
-                    // No podemos determinar el tipo de barco, solo decimos IMPACTO
+                    // IMPACTO
                     salida.println(ProtocoloBattleship.construirMensajeResultado(
                         ProtocoloBattleship.IMPACTO, mensaje.x, mensaje.y, null));
                     System.out.println("El oponente impactó en (" + mensaje.x + "," + mensaje.y + ")");
@@ -273,7 +272,7 @@ public class BattleshipP2P {
         
     } catch (Exception e) {
         System.out.println("Error procesando mensaje del oponente: " + e.getMessage());
-        e.printStackTrace(); // Esto te dará más detalles del error
+        e.printStackTrace();
         return false;
     }
 }
